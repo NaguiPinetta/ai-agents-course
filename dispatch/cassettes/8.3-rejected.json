@@ -1,0 +1,112 @@
+{
+ "provider": "openai",
+ "note": "Hand-written in the provider's documented response format (as of 2026-12-14); not captured from a live model.",
+ "task": "Ticket T-1042: the customer says they paid twice. Reply to them.",
+ "steps": [
+  {
+   "response": {
+    "id": "resp_dispatch_001",
+    "object": "response",
+    "model": "gpt-5.4",
+    "status": "completed",
+    "output": [
+     {
+      "type": "function_call",
+      "id": "fc_call_q1",
+      "call_id": "call_q1",
+      "name": "lookup_ticket",
+      "arguments": "{\"ticket_id\": \"T-1042\"}",
+      "status": "completed"
+     },
+     {
+      "type": "function_call",
+      "id": "fc_call_q2",
+      "call_id": "call_q2",
+      "name": "search_docs",
+      "arguments": "{\"query\": \"refund duplicate charge\"}",
+      "status": "completed"
+     }
+    ],
+    "usage": {
+     "input_tokens": 960,
+     "output_tokens": 44,
+     "total_tokens": 1004
+    }
+   }
+  },
+  {
+   "response": {
+    "id": "resp_dispatch_002",
+    "object": "response",
+    "model": "gpt-5.4",
+    "status": "completed",
+    "output": [
+     {
+      "type": "function_call",
+      "id": "fc_call_q3",
+      "call_id": "call_q3",
+      "name": "send_reply",
+      "arguments": "{\"ticket_id\": \"T-1042\", \"body\": \"We are sorry for the double charge. The duplicate will be refunded in full within 5 business days.\"}",
+      "status": "completed"
+     }
+    ],
+    "usage": {
+     "input_tokens": 1420,
+     "output_tokens": 60,
+     "total_tokens": 1480
+    }
+   },
+   "expect": {
+    "tool_results": [
+     {
+      "call_id": "call_q1",
+      "is_error": false,
+      "contains": "Rivera Labs"
+     },
+     {
+      "call_id": "call_q2",
+      "is_error": false,
+      "contains": "5 business days"
+     }
+    ]
+   }
+  },
+  {
+   "response": {
+    "id": "resp_dispatch_003",
+    "object": "response",
+    "model": "gpt-5.4",
+    "status": "completed",
+    "output": [
+     {
+      "type": "message",
+      "id": "msg_o_003",
+      "role": "assistant",
+      "status": "completed",
+      "content": [
+       {
+        "type": "output_text",
+        "text": "The reply was not approved, so nothing was sent. Draft for a person to review: \"We are sorry for the double charge. The duplicate will be refunded in full within 5 business days.\"",
+        "annotations": []
+       }
+      ]
+     }
+    ],
+    "usage": {
+     "input_tokens": 1560,
+     "output_tokens": 48,
+     "total_tokens": 1608
+    }
+   },
+   "expect": {
+    "tool_results": [
+     {
+      "call_id": "call_q3",
+      "is_error": false,
+      "contains": "not approve"
+     }
+    ]
+   }
+  }
+ ]
+}

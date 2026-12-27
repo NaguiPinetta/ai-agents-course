@@ -1,0 +1,63 @@
+{
+ "provider": "anthropic",
+ "note": "Hand-written in the provider's documented response format (as of 2026-12-14); not captured from a live model.",
+ "task": "Ticket T-1042: the customer says they were charged twice. Find out what we promise and draft the reply.",
+ "steps": [
+  {
+   "response": {
+    "id": "msg_dispatch_001",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+     {
+      "type": "tool_use",
+      "id": "toolu_f1",
+      "name": "lookup_ticket",
+      "input": {
+       "ticket_id": "T-1042"
+      }
+     }
+    ],
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 800,
+     "output_tokens": 40
+    }
+   }
+  },
+  {
+   "response": {
+    "id": "msg_dispatch_002",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+     {
+      "type": "text",
+      "text": "Refund within 5 business days."
+     }
+    ],
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 900,
+     "output_tokens": 30
+    }
+   }
+  }
+ ],
+ "errors": {
+  "2": {
+   "status": 429,
+   "message": "rate_limit_error: Number of request tokens has exceeded your rate limit",
+   "retryable": true
+  },
+  "3": {
+   "status": 529,
+   "message": "overloaded_error: Overloaded",
+   "retryable": true
+  }
+ }
+}

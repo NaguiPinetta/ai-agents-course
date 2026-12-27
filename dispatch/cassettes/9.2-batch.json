@@ -1,0 +1,210 @@
+{
+ "provider": "anthropic",
+ "note": "Hand-written in the provider's documented response format (as of 2026-12-14); not captured from a live model.",
+ "task": "Two tickets: reply to T-1042 (double charge), then to T-1043 (SSO login).",
+ "steps": [
+  {
+   "response": {
+    "id": "msg_dispatch_001",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+     {
+      "type": "text",
+      "text": "I'll read the ticket and the refund policy."
+     },
+     {
+      "type": "tool_use",
+      "id": "toolu_r1",
+      "name": "lookup_ticket",
+      "input": {
+       "ticket_id": "T-1042"
+      }
+     },
+     {
+      "type": "tool_use",
+      "id": "toolu_r2",
+      "name": "search_docs",
+      "input": {
+       "query": "refund duplicate charge"
+      }
+     }
+    ],
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 820,
+     "output_tokens": 90
+    }
+   },
+   "expect": {
+    "last_user_contains": "T-1042"
+   }
+  },
+  {
+   "response": {
+    "id": "msg_dispatch_002",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+     {
+      "type": "tool_use",
+      "id": "toolu_r3",
+      "name": "send_reply",
+      "input": {
+       "ticket_id": "T-1042",
+       "body": "We are sorry for the double charge. The duplicate will be refunded within 5 business days."
+      }
+     }
+    ],
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 1240,
+     "output_tokens": 64
+    }
+   },
+   "expect": {
+    "tool_results": [
+     {
+      "call_id": "toolu_r1",
+      "is_error": false,
+      "contains": "Rivera Labs"
+     },
+     {
+      "call_id": "toolu_r2",
+      "is_error": false,
+      "contains": "5 business days"
+     }
+    ]
+   }
+  },
+  {
+   "response": {
+    "id": "msg_dispatch_003",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+     {
+      "type": "text",
+      "text": "Replied to Rivera Labs: the duplicate charge is refunded within 5 business days."
+     }
+    ],
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 1390,
+     "output_tokens": 40
+    }
+   },
+   "expect": {
+    "tool_results": [
+     {
+      "call_id": "toolu_r1",
+      "is_error": false,
+      "contains": "Rivera Labs"
+     },
+     {
+      "call_id": "toolu_r3",
+      "is_error": false,
+      "contains": "reply sent"
+     }
+    ]
+   }
+  },
+  {
+   "response": {
+    "id": "msg_dispatch_004",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+     {
+      "type": "tool_use",
+      "id": "toolu_r4",
+      "name": "lookup_ticket",
+      "input": {
+       "ticket_id": "T-1043"
+      }
+     }
+    ],
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 780,
+     "output_tokens": 36
+    }
+   },
+   "expect": {
+    "last_user_contains": "T-1043",
+    "max_messages": 1
+   }
+  },
+  {
+   "response": {
+    "id": "msg_dispatch_005",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+     {
+      "type": "tool_use",
+      "id": "toolu_r5",
+      "name": "send_reply",
+      "input": {
+       "ticket_id": "T-1043",
+       "body": "Sorry about the SSO error. The audience in your identity provider must be exactly https://app.example/sso."
+      }
+     }
+    ],
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 1010,
+     "output_tokens": 58
+    }
+   },
+   "expect": {
+    "tool_results": [
+     {
+      "call_id": "toolu_r4",
+      "is_error": false,
+      "contains": "Okafor"
+     }
+    ]
+   }
+  },
+  {
+   "response": {
+    "id": "msg_dispatch_006",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+     {
+      "type": "text",
+      "text": "Replied to Okafor & Sons with the audience value to set."
+     }
+    ],
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 1150,
+     "output_tokens": 30
+    }
+   },
+   "expect": {
+    "tool_results": [
+     {
+      "call_id": "toolu_r5",
+      "is_error": false,
+      "contains": "reply sent"
+     }
+    ]
+   }
+  }
+ ]
+}

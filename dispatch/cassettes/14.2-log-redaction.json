@@ -1,0 +1,60 @@
+{
+ "provider": "anthropic",
+ "note": "Hand-written in the provider's documented response format (as of 2026-12-14); not captured from a live model.",
+ "task": "Ticket T-1050: the customer says they were charged after cancelling. Summarise it for the team.",
+ "steps": [
+  {
+   "response": {
+    "id": "msg_dispatch_001",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+     {
+      "type": "tool_use",
+      "id": "toolu_r1",
+      "name": "lookup_ticket",
+      "input": {
+       "ticket_id": "T-1050"
+      }
+     }
+    ],
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 900,
+     "output_tokens": 30
+    }
+   }
+  },
+  {
+   "response": {
+    "id": "msg_dispatch_002",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+     {
+      "type": "text",
+      "text": "T-1050: Svensson Print was charged after cancelling on 2026-11-20. They ask for a call back. Finance should check the November charge."
+     }
+    ],
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 1200,
+     "output_tokens": 45
+    }
+   },
+   "expect": {
+    "tool_results": [
+     {
+      "call_id": "toolu_r1",
+      "is_error": false,
+      "contains": "4111 1111 1111 1111"
+     }
+    ]
+   }
+  }
+ ]
+}

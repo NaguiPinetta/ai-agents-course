@@ -1,0 +1,60 @@
+{
+ "provider": "anthropic",
+ "note": "Hand-written in the provider's documented response format (as of 2026-12-14); not captured from a live model.",
+ "task": "Find every doc that mentions exports.",
+ "steps": [
+  {
+   "response": {
+    "id": "msg_dispatch_001",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+     {
+      "type": "tool_use",
+      "id": "toolu_r1",
+      "name": "search_docs",
+      "input": {
+       "query": "export"
+      }
+     }
+    ],
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 500,
+     "output_tokens": 30
+    }
+   }
+  },
+  {
+   "response": {
+    "id": "msg_dispatch_002",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+     {
+      "type": "text",
+      "text": "Let me search again."
+     },
+     {
+      "type": "tool_use",
+      "id": "toolu_r2",
+      "name": "search_docs",
+      "input": {
+       "query": "export csv data"
+      }
+     }
+    ],
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 620,
+     "output_tokens": 34
+    }
+   }
+  }
+ ],
+ "repeat_last": true
+}

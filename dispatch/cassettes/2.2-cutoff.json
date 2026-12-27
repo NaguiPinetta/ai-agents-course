@@ -1,0 +1,38 @@
+{
+ "provider": "openai",
+ "note": "Hand-written in the provider's documented response format (as of 2026-12-14); not captured from a live model.",
+ "task": "Summarise every open ticket in detail.",
+ "steps": [
+  {
+   "response": {
+    "id": "resp_dispatch_001",
+    "object": "response",
+    "model": "gpt-5.4",
+    "status": "incomplete",
+    "output": [
+     {
+      "type": "message",
+      "id": "msg_o_001",
+      "role": "assistant",
+      "status": "completed",
+      "content": [
+       {
+        "type": "output_text",
+        "text": "Open tickets: T-1042 Rivera Labs, a double charge on the November invoice, which",
+        "annotations": []
+       }
+      ]
+     }
+    ],
+    "usage": {
+     "input_tokens": 400,
+     "output_tokens": 64,
+     "total_tokens": 464
+    },
+    "incomplete_details": {
+     "reason": "max_output_tokens"
+    }
+   }
+  }
+ ]
+}

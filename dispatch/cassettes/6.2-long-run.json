@@ -1,0 +1,251 @@
+{
+ "provider": "anthropic",
+ "note": "Hand-written in the provider's documented response format (as of 2026-12-14); not captured from a live model.",
+ "task": "Morning sweep: go through tickets T-1042, T-1043 and T-1044. Check each against the docs and write one line per ticket on what we should tell the customer. Do not send anything.",
+ "steps": [
+  {
+   "response": {
+    "id": "msg_dispatch_001",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+     {
+      "type": "text",
+      "text": "I'll take the tickets one at a time, starting with T-1042."
+     },
+     {
+      "type": "tool_use",
+      "id": "toolu_l1",
+      "name": "lookup_ticket",
+      "input": {
+       "ticket_id": "T-1042"
+      }
+     }
+    ],
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 6200,
+     "output_tokens": 60
+    }
+   }
+  },
+  {
+   "response": {
+    "id": "msg_dispatch_002",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+     {
+      "type": "tool_use",
+      "id": "toolu_l2",
+      "name": "search_docs",
+      "input": {
+       "query": "refund duplicate charge"
+      }
+     }
+    ],
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 11800,
+     "output_tokens": 40
+    }
+   },
+   "expect": {
+    "tool_results": [
+     {
+      "call_id": "toolu_l1",
+      "contains": "charged twice"
+     }
+    ]
+   }
+  },
+  {
+   "response": {
+    "id": "msg_dispatch_003",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+     {
+      "type": "text",
+      "text": "Decision for T-1042: promise a full refund within 5 business days; Finance issues it."
+     },
+     {
+      "type": "tool_use",
+      "id": "toolu_l3",
+      "name": "lookup_ticket",
+      "input": {
+       "ticket_id": "T-1044"
+      }
+     }
+    ],
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 17900,
+     "output_tokens": 70
+    }
+   },
+   "expect": {
+    "tool_results": [
+     {
+      "call_id": "toolu_l2",
+      "contains": "5 business days"
+     }
+    ]
+   }
+  },
+  {
+   "response": {
+    "id": "msg_dispatch_004",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+     {
+      "type": "tool_use",
+      "id": "toolu_l4",
+      "name": "search_docs",
+      "input": {
+       "query": "csv export"
+      }
+     }
+    ],
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 24100,
+     "output_tokens": 40
+    }
+   },
+   "expect": {
+    "tool_results": [
+     {
+      "call_id": "toolu_l3",
+      "contains": "Export to CSV"
+     }
+    ]
+   }
+  },
+  {
+   "response": {
+    "id": "msg_dispatch_005",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+     {
+      "type": "text",
+      "text": "T-1044 is closed and solved. Now T-1043, with the SSO doc at the same time."
+     },
+     {
+      "type": "tool_use",
+      "id": "toolu_l5",
+      "name": "lookup_ticket",
+      "input": {
+       "ticket_id": "T-1043"
+      }
+     },
+     {
+      "type": "tool_use",
+      "id": "toolu_l6",
+      "name": "search_docs",
+      "input": {
+       "query": "sso invalid audience"
+      }
+     }
+    ],
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 30600,
+     "output_tokens": 180
+    }
+   },
+   "expect": {
+    "tool_results": [
+     {
+      "call_id": "toolu_l4",
+      "contains": "UTF-8"
+     }
+    ],
+    "max_messages": 10
+   }
+  },
+  {
+   "response": {
+    "id": "msg_dispatch_006",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+     {
+      "type": "tool_use",
+      "id": "toolu_l7",
+      "name": "search_docs",
+      "input": {
+       "query": "refund promise date finance"
+      }
+     }
+    ],
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 7400,
+     "output_tokens": 50
+    }
+   },
+   "expect": {
+    "tool_results": [
+     {
+      "call_id": "toolu_l4",
+      "contains": "UTF-8"
+     },
+     {
+      "call_id": "toolu_l5",
+      "contains": "invalid audience"
+     },
+     {
+      "call_id": "toolu_l6",
+      "contains": "https://app.example/sso"
+     }
+    ],
+    "last_user_contains": "Summary of earlier work",
+    "max_messages": 7
+   }
+  },
+  {
+   "response": {
+    "id": "msg_dispatch_007",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+     {
+      "type": "text",
+      "text": "T-1042 (Rivera Labs): the duplicate charge is refunded in full within 5 business days; Finance issues it.\nT-1043 (Okafor & Sons): set the audience in your identity provider to exactly https://app.example/sso.\nT-1044 (Lindqvist AB): closed; nothing to send."
+     }
+    ],
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 8300,
+     "output_tokens": 90
+    }
+   },
+   "expect": {
+    "tool_results": [
+     {
+      "call_id": "toolu_l7",
+      "contains": "Finance"
+     }
+    ],
+    "max_messages": 9
+   }
+  }
+ ]
+}

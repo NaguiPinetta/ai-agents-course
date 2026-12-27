@@ -1,0 +1,21 @@
+{
+ "provider": "anthropic",
+ "note": "Lesson 0.5: written by hand by me, in the Anthropic Messages response format. Not captured from a live model.",
+ "task": "What is the status of ticket T-1044?",
+ "steps": [
+  {"response": {
+    "id": "msg_mine_001", "type": "message", "role": "assistant", "model": "hand-written",
+    "content": [
+     {"type": "text", "text": "I'll look the ticket up."},
+     {"type": "tool_use", "id": "toolu_mine_01", "name": "lookup_ticket", "input": {"ticket_id": "T-1044"}}
+    ],
+    "stop_reason": "tool_use", "stop_sequence": null,
+    "usage": {"input_tokens": 600, "output_tokens": 40}}},
+  {"response": {
+    "id": "msg_mine_002", "type": "message", "role": "assistant", "model": "hand-written",
+    "content": [{"type": "text", "text": "T-1044 is closed: the customer's CSV export question was solved."}],
+    "stop_reason": "end_turn", "stop_sequence": null,
+    "usage": {"input_tokens": 700, "output_tokens": 20}},
+   "expect": {"tool_results": [{"call_id": "toolu_mine_01", "is_error": false, "contains": "closed"}]}}
+ ]
+}

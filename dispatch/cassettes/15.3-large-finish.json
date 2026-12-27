@@ -1,0 +1,58 @@
+{
+ "provider": "openai",
+ "note": "Hand-written in the provider's documented response format (as of 2026-12-14); not captured from a live model.",
+ "task": "Ticket T-1042: the customer says they were charged twice. Find out what we promise and draft the reply.",
+ "steps": [
+  {
+   "response": {
+    "id": "resp_dispatch_001",
+    "object": "response",
+    "model": "gpt-5.4",
+    "status": "completed",
+    "output": [
+     {
+      "type": "function_call",
+      "id": "fc_call_L1",
+      "call_id": "call_L1",
+      "name": "lookup_ticket",
+      "arguments": "{\"ticket_id\": \"T-1042\"}",
+      "status": "completed"
+     }
+    ],
+    "usage": {
+     "input_tokens": 1200,
+     "output_tokens": 50,
+     "total_tokens": 1250
+    }
+   }
+  },
+  {
+   "response": {
+    "id": "resp_dispatch_002",
+    "object": "response",
+    "model": "gpt-5.4",
+    "status": "completed",
+    "output": [
+     {
+      "type": "message",
+      "id": "msg_o_002",
+      "role": "assistant",
+      "status": "completed",
+      "content": [
+       {
+        "type": "output_text",
+        "text": "T-1042 is a duplicate charge for Rivera Labs. The refund arrives within 5 business days.",
+        "annotations": []
+       }
+      ]
+     }
+    ],
+    "usage": {
+     "input_tokens": 1500,
+     "output_tokens": 60,
+     "total_tokens": 1560
+    }
+   }
+  }
+ ]
+}

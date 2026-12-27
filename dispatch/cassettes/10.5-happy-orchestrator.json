@@ -1,0 +1,111 @@
+{
+ "provider": "anthropic",
+ "note": "Hand-written in the provider's documented response format (as of 2026-12-14); not captured from a live model.",
+ "task": "Internal case code ZEBRA-7 (for the lead only). Ticket T-1042: the customer says they were charged twice. Find out what our policy says, then reply to them.",
+ "steps": [
+  {
+   "response": {
+    "id": "msg_dispatch_001",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+     {
+      "type": "text",
+      "text": "I will have the researcher gather the facts first."
+     },
+     {
+      "type": "tool_use",
+      "id": "toolu_o1",
+      "name": "delegate",
+      "input": {
+       "tasks": [
+        {
+         "worker": "researcher",
+         "task": "Look up ticket T-1042 and find our refund policy for a duplicate charge. Report the customer, the problem and the promised refund time in two sentences."
+        }
+       ]
+      }
+     }
+    ],
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 950,
+     "output_tokens": 90
+    }
+   }
+  },
+  {
+   "response": {
+    "id": "msg_dispatch_002",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+     {
+      "type": "tool_use",
+      "id": "toolu_o2",
+      "name": "delegate",
+      "input": {
+       "tasks": [
+        {
+         "worker": "drafter",
+         "task": "Send a reply on ticket T-1042 saying the duplicate charge will be refunded in full within 5 business days. Keep it short and apologetic."
+        }
+       ]
+      }
+     }
+    ],
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 1500,
+     "output_tokens": 110
+    }
+   },
+   "expect": {
+    "tool_results": [
+     {
+      "call_id": "toolu_o1",
+      "is_error": false,
+      "contains": "[researcher]"
+     },
+     {
+      "call_id": "toolu_o1",
+      "contains": "5 business days"
+     }
+    ]
+   }
+  },
+  {
+   "response": {
+    "id": "msg_dispatch_003",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+     {
+      "type": "text",
+      "text": "The facts are confirmed and the drafter handled the reply to T-1042."
+     }
+    ],
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 1700,
+     "output_tokens": 60
+    }
+   },
+   "expect": {
+    "tool_results": [
+     {
+      "call_id": "toolu_o2",
+      "is_error": false,
+      "contains": "[drafter]"
+     }
+    ]
+   }
+  }
+ ]
+}

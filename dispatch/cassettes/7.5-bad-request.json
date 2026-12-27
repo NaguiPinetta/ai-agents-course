@@ -1,0 +1,65 @@
+{
+ "provider": "openai",
+ "note": "Hand-written in the provider's documented response format (as of 2026-12-14); not captured from a live model.",
+ "task": "What is the status of T-1044?",
+ "steps": [
+  {
+   "response": {
+    "id": "resp_dispatch_001",
+    "object": "response",
+    "model": "gpt-5.4",
+    "status": "completed",
+    "output": [
+     {
+      "type": "function_call",
+      "id": "fc_call_71",
+      "call_id": "call_71",
+      "name": "lookup_ticket",
+      "arguments": "{\"ticket_id\": \"T-1044\"}",
+      "status": "completed"
+     }
+    ],
+    "usage": {
+     "input_tokens": 520,
+     "output_tokens": 28,
+     "total_tokens": 548
+    }
+   }
+  },
+  {
+   "response": {
+    "id": "resp_dispatch_002",
+    "object": "response",
+    "model": "gpt-5.4",
+    "status": "completed",
+    "output": [
+     {
+      "type": "message",
+      "id": "msg_o_002",
+      "role": "assistant",
+      "status": "completed",
+      "content": [
+       {
+        "type": "output_text",
+        "text": "T-1044 is closed.",
+        "annotations": []
+       }
+      ]
+     }
+    ],
+    "usage": {
+     "input_tokens": 700,
+     "output_tokens": 12,
+     "total_tokens": 712
+    }
+   }
+  }
+ ],
+ "errors": {
+  "2": {
+   "status": 400,
+   "message": "invalid_request_error: the request is malformed",
+   "retryable": false
+  }
+ }
+}

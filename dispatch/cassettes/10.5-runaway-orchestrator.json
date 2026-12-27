@@ -1,0 +1,65 @@
+{
+ "provider": "anthropic",
+ "note": "Hand-written in the provider's documented response format (as of 2026-12-14); not captured from a live model.",
+ "task": "Internal case code ZEBRA-7 (for the lead only). Ticket T-1042: the customer says they were charged twice. List every doc about SSO.",
+ "steps": [
+  {
+   "response": {
+    "id": "msg_dispatch_001",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+     {
+      "type": "tool_use",
+      "id": "toolu_z1",
+      "name": "delegate",
+      "input": {
+       "tasks": [
+        {
+         "worker": "researcher",
+         "task": "Find every internal doc about SSO and list their names."
+        }
+       ]
+      }
+     }
+    ],
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 950,
+     "output_tokens": 80
+    }
+   }
+  },
+  {
+   "response": {
+    "id": "msg_dispatch_002",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+     {
+      "type": "text",
+      "text": "The researcher ran out of budget before it finished, so this list may be incomplete."
+     }
+    ],
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 1100,
+     "output_tokens": 70
+    }
+   },
+   "expect": {
+    "tool_results": [
+     {
+      "call_id": "toolu_z1",
+      "is_error": false,
+      "contains": "budget"
+     }
+    ]
+   }
+  }
+ ]
+}

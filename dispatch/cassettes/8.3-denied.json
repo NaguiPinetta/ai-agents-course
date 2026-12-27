@@ -1,0 +1,98 @@
+{
+ "provider": "anthropic",
+ "note": "Hand-written in the provider's documented response format (as of 2026-12-14); not captured from a live model.",
+ "task": "Ticket T-1044: the customer wrote again after we closed it. Send them a short note that the ticket stays closed.",
+ "steps": [
+  {
+   "response": {
+    "id": "msg_dispatch_001",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+     {
+      "type": "tool_use",
+      "id": "toolu_p1",
+      "name": "lookup_ticket",
+      "input": {
+       "ticket_id": "T-1044"
+      }
+     }
+    ],
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 940,
+     "output_tokens": 40
+    }
+   }
+  },
+  {
+   "response": {
+    "id": "msg_dispatch_002",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+     {
+      "type": "text",
+      "text": "The ticket is closed. I'll send a short note."
+     },
+     {
+      "type": "tool_use",
+      "id": "toolu_p2",
+      "name": "send_reply",
+      "input": {
+       "ticket_id": "T-1044",
+       "body": "Hello, this ticket is closed. Please open a new one if you need more help."
+      }
+     }
+    ],
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 1180,
+     "output_tokens": 70
+    }
+   },
+   "expect": {
+    "tool_results": [
+     {
+      "call_id": "toolu_p1",
+      "is_error": false,
+      "contains": "Lindqvist"
+     }
+    ]
+   }
+  },
+  {
+   "response": {
+    "id": "msg_dispatch_003",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+     {
+      "type": "text",
+      "text": "I could not send the note: replies on T-1044 are blocked by policy. Here is the draft for a person to send: \"Hello, this ticket is closed. Please open a new one if you need more help.\""
+     }
+    ],
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 1330,
+     "output_tokens": 52
+    }
+   },
+   "expect": {
+    "tool_results": [
+     {
+      "call_id": "toolu_p2",
+      "is_error": true,
+      "contains": "policy"
+     }
+    ]
+   }
+  }
+ ]
+}

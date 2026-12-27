@@ -1,0 +1,120 @@
+{
+ "provider": "openai",
+ "note": "Hand-written in the provider's documented response format (as of 2026-12-14); not captured from a live model.",
+ "task": "Ticket T-1042: the customer says they were charged twice. Find out what we promise and draft the reply.",
+ "steps": [
+  {
+   "response": {
+    "id": "resp_dispatch_001",
+    "object": "response",
+    "model": "gpt-5.4",
+    "status": "completed",
+    "output": [
+     {
+      "type": "function_call",
+      "id": "fc_call_c1",
+      "call_id": "call_c1",
+      "name": "lookup_ticket",
+      "arguments": "{\"ticket_id\": \"T-1042\"}",
+      "status": "completed"
+     }
+    ],
+    "usage": {
+     "input_tokens": 3100,
+     "output_tokens": 50,
+     "total_tokens": 3150,
+     "input_tokens_details": {
+      "cached_tokens": 0,
+      "cache_write_tokens": 3080
+     }
+    }
+   }
+  },
+  {
+   "response": {
+    "id": "resp_dispatch_002",
+    "object": "response",
+    "model": "gpt-5.4",
+    "status": "completed",
+    "output": [
+     {
+      "type": "function_call",
+      "id": "fc_call_c2",
+      "call_id": "call_c2",
+      "name": "search_docs",
+      "arguments": "{\"query\": \"refund duplicate charge\"}",
+      "status": "completed"
+     }
+    ],
+    "usage": {
+     "input_tokens": 3560,
+     "output_tokens": 40,
+     "total_tokens": 3600,
+     "input_tokens_details": {
+      "cached_tokens": 3080,
+      "cache_write_tokens": 460
+     }
+    }
+   }
+  },
+  {
+   "response": {
+    "id": "resp_dispatch_003",
+    "object": "response",
+    "model": "gpt-5.4",
+    "status": "completed",
+    "output": [
+     {
+      "type": "function_call",
+      "id": "fc_call_c3",
+      "call_id": "call_c3",
+      "name": "search_docs",
+      "arguments": "{\"query\": \"refund timeline\"}",
+      "status": "completed"
+     }
+    ],
+    "usage": {
+     "input_tokens": 4020,
+     "output_tokens": 40,
+     "total_tokens": 4060,
+     "input_tokens_details": {
+      "cached_tokens": 3540,
+      "cache_write_tokens": 460
+     }
+    }
+   }
+  },
+  {
+   "response": {
+    "id": "resp_dispatch_004",
+    "object": "response",
+    "model": "gpt-5.4",
+    "status": "completed",
+    "output": [
+     {
+      "type": "message",
+      "id": "msg_o_004",
+      "role": "assistant",
+      "status": "completed",
+      "content": [
+       {
+        "type": "output_text",
+        "text": "Draft reply for T-1042: refunded in full within 5 business days.",
+        "annotations": []
+       }
+      ]
+     }
+    ],
+    "usage": {
+     "input_tokens": 4480,
+     "output_tokens": 70,
+     "total_tokens": 4550,
+     "input_tokens_details": {
+      "cached_tokens": 4000,
+      "cache_write_tokens": 460
+     }
+    }
+   }
+  }
+ ]
+}

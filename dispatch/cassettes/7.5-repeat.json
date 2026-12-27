@@ -1,0 +1,63 @@
+{
+ "provider": "openai",
+ "note": "Hand-written in the provider's documented response format (as of 2026-12-14); not captured from a live model.",
+ "task": "Ticket T-1044: the customer asks how to export tickets. Find the doc and answer.",
+ "steps": [
+  {
+   "response": {
+    "id": "resp_dispatch_001",
+    "object": "response",
+    "model": "gpt-5.4",
+    "status": "completed",
+    "output": [
+     {
+      "type": "function_call",
+      "id": "fc_call_72",
+      "call_id": "call_72",
+      "name": "lookup_ticket",
+      "arguments": "{\"ticket_id\": \"T-1044\"}",
+      "status": "completed"
+     }
+    ],
+    "usage": {
+     "input_tokens": 540,
+     "output_tokens": 30,
+     "total_tokens": 570
+    }
+   }
+  },
+  {
+   "response": {
+    "id": "resp_dispatch_002",
+    "object": "response",
+    "model": "gpt-5.4",
+    "status": "completed",
+    "output": [
+     {
+      "type": "function_call",
+      "id": "fc_call_73",
+      "call_id": "call_73",
+      "name": "search_docs",
+      "arguments": "{\"query\": \"export tickets csv\"}",
+      "status": "completed"
+     }
+    ],
+    "usage": {
+     "input_tokens": 690,
+     "output_tokens": 32,
+     "total_tokens": 722
+    }
+   },
+   "expect": {
+    "tool_results": [
+     {
+      "call_id": "call_72",
+      "is_error": false,
+      "contains": "Lindqvist"
+     }
+    ]
+   }
+  }
+ ],
+ "repeat_last": true
+}

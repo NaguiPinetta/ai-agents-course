@@ -1,0 +1,73 @@
+{
+ "provider": "anthropic",
+ "note": "Hand-written in the provider's documented response format (as of 2026-12-14); not captured from a live model.",
+ "task": "(the task comes from the orchestrator's delegate call)",
+ "steps": [
+  {
+   "response": {
+    "id": "msg_dispatch_001",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+     {
+      "type": "tool_use",
+      "id": "toolu_r1",
+      "name": "lookup_ticket",
+      "input": {
+       "ticket_id": "T-1042"
+      }
+     },
+     {
+      "type": "tool_use",
+      "id": "toolu_r2",
+      "name": "search_docs",
+      "input": {
+       "query": "refund duplicate charge"
+      }
+     }
+    ],
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 300,
+     "output_tokens": 40
+    }
+   }
+  },
+  {
+   "response": {
+    "id": "msg_dispatch_002",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+     {
+      "type": "text",
+      "text": "Rivera Labs (contact ops.rivera@example.com) was charged twice on T-1042. Policy: a duplicate charge is refunded in full within 5 business days."
+     }
+    ],
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 560,
+     "output_tokens": 60
+    }
+   },
+   "expect": {
+    "tool_results": [
+     {
+      "call_id": "toolu_r1",
+      "is_error": false,
+      "contains": "Rivera Labs"
+     },
+     {
+      "call_id": "toolu_r2",
+      "is_error": false,
+      "contains": "5 business days"
+     }
+    ]
+   }
+  }
+ ]
+}

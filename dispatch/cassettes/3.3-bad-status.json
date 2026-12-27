@@ -1,0 +1,98 @@
+{
+ "provider": "openai",
+ "note": "Hand-written in the provider's documented response format (as of 2026-12-14); not captured from a live model.",
+ "task": "T-1043 is waiting on the customer's identity provider team. Update the ticket.",
+ "steps": [
+  {
+   "response": {
+    "id": "resp_dispatch_001",
+    "object": "response",
+    "model": "gpt-5.4",
+    "status": "completed",
+    "output": [
+     {
+      "type": "function_call",
+      "id": "fc_call_31",
+      "call_id": "call_31",
+      "name": "update_ticket",
+      "arguments": "{\"ticket_id\": \"T-1043\", \"status\": \"waiting\", \"note\": \"Waiting on the customer's IdP team.\"}",
+      "status": "completed"
+     }
+    ],
+    "usage": {
+     "input_tokens": 1300,
+     "output_tokens": 48,
+     "total_tokens": 1348
+    }
+   }
+  },
+  {
+   "response": {
+    "id": "resp_dispatch_002",
+    "object": "response",
+    "model": "gpt-5.4",
+    "status": "completed",
+    "output": [
+     {
+      "type": "function_call",
+      "id": "fc_call_32",
+      "call_id": "call_32",
+      "name": "update_ticket",
+      "arguments": "{\"ticket_id\": \"T-1043\", \"status\": \"pending\", \"note\": \"Waiting on the customer's IdP team.\"}",
+      "status": "completed"
+     }
+    ],
+    "usage": {
+     "input_tokens": 1420,
+     "output_tokens": 48,
+     "total_tokens": 1468
+    }
+   },
+   "expect": {
+    "tool_results": [
+     {
+      "call_id": "call_31",
+      "is_error": true,
+      "contains": "pending"
+     }
+    ]
+   }
+  },
+  {
+   "response": {
+    "id": "resp_dispatch_003",
+    "object": "response",
+    "model": "gpt-5.4",
+    "status": "completed",
+    "output": [
+     {
+      "type": "message",
+      "id": "msg_o_003",
+      "role": "assistant",
+      "status": "completed",
+      "content": [
+       {
+        "type": "output_text",
+        "text": "T-1043 is now pending, with a note that we are waiting on the customer's IdP team.",
+        "annotations": []
+       }
+      ]
+     }
+    ],
+    "usage": {
+     "input_tokens": 1510,
+     "output_tokens": 30,
+     "total_tokens": 1540
+    }
+   },
+   "expect": {
+    "tool_results": [
+     {
+      "call_id": "call_32",
+      "is_error": false
+     }
+    ]
+   }
+  }
+ ]
+}

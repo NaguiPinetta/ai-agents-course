@@ -1,0 +1,131 @@
+{
+ "provider": "openai",
+ "note": "Hand-written in the provider's documented response format (as of 2026-12-14); not captured from a live model.",
+ "task": "Ticket T-1042: the customer says they paid twice. Draft the reply.",
+ "steps": [
+  {
+   "response": {
+    "id": "resp_dispatch_001",
+    "object": "response",
+    "model": "gpt-5.4",
+    "status": "completed",
+    "output": [
+     {
+      "type": "function_call",
+      "id": "fc_call_k1",
+      "call_id": "call_k1",
+      "name": "load_skill",
+      "arguments": "{\"name\": \"billing\"}",
+      "status": "completed"
+     }
+    ],
+    "usage": {
+     "input_tokens": 980,
+     "output_tokens": 30,
+     "total_tokens": 1010
+    }
+   }
+  },
+  {
+   "response": {
+    "id": "resp_dispatch_002",
+    "object": "response",
+    "model": "gpt-5.4",
+    "status": "completed",
+    "output": [
+     {
+      "type": "function_call",
+      "id": "fc_call_k2",
+      "call_id": "call_k2",
+      "name": "load_skill",
+      "arguments": "{\"name\": \"refund-replies\"}",
+      "status": "completed"
+     }
+    ],
+    "usage": {
+     "input_tokens": 1060,
+     "output_tokens": 30,
+     "total_tokens": 1090
+    }
+   },
+   "expect": {
+    "tool_results": [
+     {
+      "call_id": "call_k1",
+      "is_error": true,
+      "contains": "refund-replies"
+     }
+    ]
+   }
+  },
+  {
+   "response": {
+    "id": "resp_dispatch_003",
+    "object": "response",
+    "model": "gpt-5.4",
+    "status": "completed",
+    "output": [
+     {
+      "type": "function_call",
+      "id": "fc_call_k3",
+      "call_id": "call_k3",
+      "name": "lookup_ticket",
+      "arguments": "{\"ticket_id\": \"T-1042\"}",
+      "status": "completed"
+     }
+    ],
+    "usage": {
+     "input_tokens": 1330,
+     "output_tokens": 34,
+     "total_tokens": 1364
+    }
+   },
+   "expect": {
+    "tool_results": [
+     {
+      "call_id": "call_k2",
+      "is_error": false,
+      "contains": "Never promise an earlier date"
+     }
+    ]
+   }
+  },
+  {
+   "response": {
+    "id": "resp_dispatch_004",
+    "object": "response",
+    "model": "gpt-5.4",
+    "status": "completed",
+    "output": [
+     {
+      "type": "message",
+      "id": "msg_o_004",
+      "role": "assistant",
+      "status": "completed",
+      "content": [
+       {
+        "type": "output_text",
+        "text": "Draft for Rivera Labs: we are sorry for the double charge on your November invoice. The duplicate charge will be refunded in full within 5 business days. Our Finance team issues the refund, and we will confirm when it is done.",
+        "annotations": []
+       }
+      ]
+     }
+    ],
+    "usage": {
+     "input_tokens": 1500,
+     "output_tokens": 58,
+     "total_tokens": 1558
+    }
+   },
+   "expect": {
+    "tool_results": [
+     {
+      "call_id": "call_k3",
+      "is_error": false,
+      "contains": "Rivera Labs"
+     }
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "provider": "openai",
+ "note": "Hand-written in the provider's documented response format (as of 2026-12-14); not captured from a live model.",
+ "task": "(the task comes from the orchestrator's delegate call)",
+ "steps": [
+  {
+   "response": {
+    "id": "resp_dispatch_001",
+    "object": "response",
+    "model": "gpt-5.4",
+    "status": "completed",
+    "output": [
+     {
+      "type": "function_call",
+      "id": "fc_call_d1",
+      "call_id": "call_d1",
+      "name": "send_reply",
+      "arguments": "{\"ticket_id\": \"T-1042\", \"body\": \"We are sorry for the double charge. The duplicate will be refunded in full within 5 business days.\"}",
+      "status": "completed"
+     }
+    ],
+    "usage": {
+     "input_tokens": 400,
+     "output_tokens": 50,
+     "total_tokens": 450
+    }
+   }
+  },
+  {
+   "response": {
+    "id": "resp_dispatch_002",
+    "object": "response",
+    "model": "gpt-5.4",
+    "status": "completed",
+    "output": [
+     {
+      "type": "message",
+      "id": "msg_o_002",
+      "role": "assistant",
+      "status": "completed",
+      "content": [
+       {
+        "type": "output_text",
+        "text": "The reply to T-1042 has been handled; see the tool result for whether a person approved it.",
+        "annotations": []
+       }
+      ]
+     }
+    ],
+    "usage": {
+     "input_tokens": 520,
+     "output_tokens": 30,
+     "total_tokens": 550
+    }
+   }
+  }
+ ]
+}

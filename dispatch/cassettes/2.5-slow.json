@@ -1,0 +1,134 @@
+{
+ "provider": "openai",
+ "note": "Hand-written in the provider's documented response format (as of 2026-12-14); not captured from a live model.",
+ "task": "Is T-1043 still blocked, and what do we tell them?",
+ "steps": [
+  {
+   "latency_s": 20,
+   "response": {
+    "id": "resp_dispatch_001",
+    "object": "response",
+    "model": "gpt-5.4",
+    "status": "completed",
+    "output": [
+     {
+      "type": "function_call",
+      "id": "fc_call_s1",
+      "call_id": "call_s1",
+      "name": "lookup_ticket",
+      "arguments": "{\"ticket_id\": \"T-1043\"}",
+      "status": "completed"
+     }
+    ],
+    "usage": {
+     "input_tokens": 640,
+     "output_tokens": 40,
+     "total_tokens": 680
+    }
+   }
+  },
+  {
+   "latency_s": 25,
+   "response": {
+    "id": "resp_dispatch_002",
+    "object": "response",
+    "model": "gpt-5.4",
+    "status": "completed",
+    "output": [
+     {
+      "type": "function_call",
+      "id": "fc_call_s2",
+      "call_id": "call_s2",
+      "name": "search_docs",
+      "arguments": "{\"query\": \"sso invalid audience\"}",
+      "status": "completed"
+     }
+    ],
+    "usage": {
+     "input_tokens": 760,
+     "output_tokens": 38,
+     "total_tokens": 798
+    }
+   },
+   "expect": {
+    "tool_results": [
+     {
+      "call_id": "call_s1",
+      "is_error": false,
+      "contains": "invalid audience"
+     }
+    ]
+   }
+  },
+  {
+   "latency_s": 30,
+   "response": {
+    "id": "resp_dispatch_003",
+    "object": "response",
+    "model": "gpt-5.4",
+    "status": "completed",
+    "output": [
+     {
+      "type": "function_call",
+      "id": "fc_call_s3",
+      "call_id": "call_s3",
+      "name": "search_docs",
+      "arguments": "{\"query\": \"sso identity provider audience value\"}",
+      "status": "completed"
+     }
+    ],
+    "usage": {
+     "input_tokens": 900,
+     "output_tokens": 41,
+     "total_tokens": 941
+    }
+   },
+   "expect": {
+    "tool_results": [
+     {
+      "call_id": "call_s2",
+      "is_error": false,
+      "contains": "https://app.example/sso"
+     }
+    ]
+   }
+  },
+  {
+   "latency_s": 10,
+   "response": {
+    "id": "resp_dispatch_004",
+    "object": "response",
+    "model": "gpt-5.4",
+    "status": "completed",
+    "output": [
+     {
+      "type": "message",
+      "id": "msg_o_004",
+      "role": "assistant",
+      "status": "completed",
+      "content": [
+       {
+        "type": "output_text",
+        "text": "T-1043 is still open. Tell them to set the audience in their identity provider to exactly https://app.example/sso.",
+        "annotations": []
+       }
+      ]
+     }
+    ],
+    "usage": {
+     "input_tokens": 1010,
+     "output_tokens": 36,
+     "total_tokens": 1046
+    }
+   },
+   "expect": {
+    "tool_results": [
+     {
+      "call_id": "call_s3",
+      "is_error": false
+     }
+    ]
+   }
+  }
+ ]
+}

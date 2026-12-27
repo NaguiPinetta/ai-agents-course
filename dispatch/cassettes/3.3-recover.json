@@ -1,0 +1,153 @@
+{
+ "provider": "anthropic",
+ "note": "Hand-written in the provider's documented response format (as of 2026-12-14); not captured from a live model.",
+ "task": "Ticket 1042: Rivera Labs says the refund for the double charge has not arrived. Check what we promise and mark the ticket as waiting on Finance.",
+ "steps": [
+  {
+   "response": {
+    "id": "msg_dispatch_001",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+     {
+      "type": "text",
+      "text": "I'll read the ticket first."
+     },
+     {
+      "type": "tool_use",
+      "id": "toolu_31",
+      "name": "lookup_ticket",
+      "input": {
+       "ticket_id": "1042"
+      }
+     }
+    ],
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 1460,
+     "output_tokens": 44
+    }
+   }
+  },
+  {
+   "response": {
+    "id": "msg_dispatch_002",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+     {
+      "type": "text",
+      "text": "The id needs the T- prefix. I'll read the ticket and the refund policy."
+     },
+     {
+      "type": "tool_use",
+      "id": "toolu_32",
+      "name": "lookup_ticket",
+      "input": {
+       "ticket_id": "T-1042"
+      }
+     },
+     {
+      "type": "tool_use",
+      "id": "toolu_33",
+      "name": "search_docs",
+      "input": {
+       "query": "refund duplicate charge"
+      }
+     }
+    ],
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 1590,
+     "output_tokens": 92
+    }
+   },
+   "expect": {
+    "tool_results": [
+     {
+      "call_id": "toolu_31",
+      "is_error": true,
+      "contains": "T-1042"
+     },
+     {
+      "call_id": "toolu_31",
+      "is_error": true,
+      "contains": "search_docs"
+     }
+    ]
+   }
+  },
+  {
+   "response": {
+    "id": "msg_dispatch_003",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+     {
+      "type": "tool_use",
+      "id": "toolu_34",
+      "name": "update_ticket",
+      "input": {
+       "ticket_id": "T-1042",
+       "status": "pending",
+       "note": "Refund promised within 5 business days; waiting on Finance."
+      }
+     }
+    ],
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 1890,
+     "output_tokens": 70
+    }
+   },
+   "expect": {
+    "tool_results": [
+     {
+      "call_id": "toolu_32",
+      "is_error": false,
+      "contains": "Rivera Labs"
+     },
+     {
+      "call_id": "toolu_33",
+      "is_error": false,
+      "contains": "5 business days"
+     }
+    ]
+   }
+  },
+  {
+   "response": {
+    "id": "msg_dispatch_004",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+     {
+      "type": "text",
+      "text": "T-1042 is a duplicate charge. Our policy promises a full refund within 5 business days, issued by Finance. I asked to set the ticket to pending with a note that we are waiting on Finance."
+     }
+    ],
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 1990,
+     "output_tokens": 58
+    }
+   },
+   "expect": {
+    "tool_results": [
+     {
+      "call_id": "toolu_34",
+      "is_error": false
+     }
+    ]
+   }
+  }
+ ]
+}

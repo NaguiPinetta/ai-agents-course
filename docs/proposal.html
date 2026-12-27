@@ -1,0 +1,214 @@
+<title>AI Agents course proposal</title>
+<meta name="claude:search" content="A proposal for an advanced course on building AI agents, organised around harness engineering. It lists 16 modules and 95 lessons, the one agent the learner builds across the course, the work kit and its milestones, the automatic checks for each module, and the decisions waiting for approval. It reads like a course syllabus and a project plan.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a syllabus and plan for the owner to approve
+   IDEA a precision instrument: one long scale the agent travels, from a loop by hand to production
+   PICTURE the build track: 14 stations of the one agent, grouped in three zones (by hand, chosen harness, production)
+   COLOUR aluminium ground, black ink, orange pointer; night #141517
+   TYPE Geist 500 + Geist, Geist Mono for code
+   LAYOUT title and ask across the top, the track full width beneath, then sections in one width system */
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--card:light-dark(#f6f6f7,#1d1f22);--ink:light-dark(#111214,#ececee);--mute:light-dark(#555a62,#a2a7af);--rule:light-dark(#c9ccd1,#33363b);--or:#ff4f00;--orsoft:light-dark(#ffe1d3,#3a2014);--z1:light-dark(#d9dbdf,#24272b);--z2:light-dark(#ffd9c7,#3b2216);--z3:light-dark(#c9d3df,#1f2833)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:600;font-size:clamp(32px,4.4vw,50px);line-height:1.05;letter-spacing:-.02em;margin:0 0 14px}
+h2{font-weight:600;font-size:clamp(22px,2.4vw,28px);line-height:1.15;letter-spacing:-.01em;margin:0 0 12px}
+h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+code,.mono{font-family:"Geist Mono",ui-monospace,monospace;font-size:14px}
+a{color:inherit;text-decoration-color:var(--or)}
+.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.ask{border-left:4px solid var(--or);padding:4px 0 4px 16px}
+.ask p{max-width:none}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(8em,1fr));gap:10px}
+.fact{background:var(--card);border:1px solid var(--rule);padding:10px 12px}
+.fact b{display:block;font-size:30px;font-weight:600;line-height:1.1}
+.fact span{font-size:13px;color:var(--mute)}
+.track{margin-top:24px;display:grid;grid-template-columns:9fr 1.4fr 4fr;gap:6px}
+.zone{padding:10px 10px 12px}
+.zone h3{font-size:14px;font-weight:600;margin:0 0 8px}
+.z1{background:var(--z1)}.z2{background:var(--z2)}.z3{background:var(--z3)}
+.st{display:grid;grid-template-columns:repeat(auto-fit,minmax(6.4em,1fr));gap:6px}
+.s{background:var(--card);border-top:3px solid var(--ink);padding:8px;font-size:13px;line-height:1.3}
+.s i{font-style:normal;font-family:"Geist Mono",monospace;font-size:12px;color:var(--mute);display:block}
+.s.key{border-top-color:var(--or)}
+.legend{font-size:13px;color:var(--mute);margin-top:8px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--rule)}
+th{font-weight:600;background:var(--card)}
+td.n{white-space:nowrap;font-family:"Geist Mono",monospace;font-size:13px}
+details{background:var(--card);border:1px solid var(--rule);margin-bottom:6px}
+summary{cursor:pointer;padding:10px 12px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+summary b{font-weight:600}
+summary span{color:var(--mute);font-size:13px}
+.mod{padding:0 12px 12px}
+.mod ol{margin:0 0 10px;padding-left:22px}
+.mod li{margin:2px 0}
+.tag{display:inline-block;font-size:12px;background:var(--orsoft);padding:1px 6px;margin-right:4px}
+.mod .row{font-size:14px;margin:4px 0}
+.mod .row b{font-weight:600}
+.changed li{margin-bottom:8px}
+.dec li{margin-bottom:10px}
+.dec b{font-weight:600}
+hr{border:0;border-top:1px solid var(--rule);margin:0}
+@media(max-width:820px){.top,.grid2{grid-template-columns:minmax(0,1fr)}.track{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);flex:0 0 7em}}
+</style>
+
+<div class="band"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>AI Agents: harness engineering, from a loop by hand to production</h1>
+      <div class="ask"><p><b>Asking for your yes.</b> This is the advanced course that comes after AI Engineering v2.1. It links back to what AI Engineering already teaches instead of repeating it. You build one agent, Dispatch, through the whole course: first a loop written by hand, then the same agent on a harness you choose, then hardened for production. Every SDK and protocol detail was checked against provider docs on 2026-12-14, and MCP changed a lot this year (see below). Once you say yes I'll write lock-matrix row 29 and start TASK-01.</p></div>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>16</b><span>modules, plus a capstone</span></div>
+      <div class="fact"><b>95</b><span>lessons, about 25 min each</span></div>
+      <div class="fact"><b>14</b><span>build stages of Dispatch</span></div>
+      <div class="fact"><b>16</b><span>kit tools and one harness document</span></div>
+    </div>
+  </div>
+
+  <div class="track" aria-label="Dispatch build track">
+    <div class="zone z1"><h3>By hand · Modules 2–10</h3><div class="st" id="z1"></div></div>
+    <div class="zone z2"><h3>Chosen harness · 11</h3><div class="st" id="z2"></div></div>
+    <div class="zone z3"><h3>Production · 12–15</h3><div class="st" id="z3"></div></div>
+  </div>
+  <p class="legend">Each station is a tagged version of Dispatch, the course's agent. Orange stations are where the local <code>check</code> changes what it asserts.</p>
+</div></div>
+
+<hr>
+<div class="band"><div class="wrap grid2">
+  <div>
+    <h2>Position: deeper than AI Engineering, never a repeat</h2>
+    <p>AI Engineering already covers tool calling (L11, L20), an end-to-end agent with limits, an approval gate and traces (L24), MCP and the Claude Agent SDK (L71–L73), agent evals (L47), context engineering (Module 04), and the kit tools agent-spec, tool-and-mcp-register and eval-and-threat-plan. In this course each of those becomes a "Builds on" link at the top of a lesson, and the lesson begins where AI Engineering stopped. The L73 hand-written loop with a stub model is Dispatch's starting point.</p>
+    <p>The spine is <b>harness engineering</b>: everything around the model that turns it into an agent you can trust, from the system prompt, tools, skills and sandbox to memory, verification, guardrails, human approval and tracing. Module 2 maps those ten parts, and the modules after it build them one at a time.</p>
+  </div>
+  <div>
+    <h2>The running example</h2>
+    <p><b>Dispatch</b> is an operations agent for a fictional small software team. It reads the team's docs and tickets, reproduces a bug in a sandboxed copy of a repo, drafts a fix and a customer reply, and asks a person before anything leaves the building. That job touches every tool family on the roadmap: web and docs search, database queries, API calls, bash and the file system, the browser, and email or Slack through MCP.</p>
+    <p><b>Your agent at work</b> runs alongside it. Each lesson ends with a "Use it at work" action that feeds the <b>harness document</b>, a living spec with one section per module for an agent you own or will own. The method is the same as SPEC-022.</p>
+    <p>Code is Python, the AI Engineering default. TypeScript frameworks (Mastra, Vercel AI SDK) are covered as reading, with their equivalents named.</p>
+  </div>
+</div></div>
+
+<hr>
+<div class="band"><div class="wrap">
+  <h2>Modules and lessons</h2>
+  <p>Tap a module for its lessons, the Dispatch stage, the kit tool, and the checks. Every roadmap.sh AI Agents node you listed maps to a lesson (node names only; roadmap.sh was not fetched).</p>
+  <div id="mods"></div>
+</div></div>
+
+<hr>
+<div class="band"><div class="wrap grid2">
+  <div>
+    <h2>Checks: two levels, both offline</h2>
+    <h3>In the browser, no install</h3>
+    <p>A self-contained <code>app/src/lib/check/</code>, loaded only on exercise pages:</p>
+    <ul>
+      <li>Tool definitions checked as JSON Schema with Ajv 8 (draft 2020-12, the default dialect in MCP 2026-07-28), plus lint rules: description quality, required fields, and OpenAI strict-mode rules (every field required, <code>additionalProperties: false</code>).</li>
+      <li>MCP manifests: registry <code>server.json</code> (draft-07 schema, kept in its own Ajv instance) and the MCPB <code>manifest.json</code>.</li>
+      <li><code>SKILL.md</code> structure, following the agentskills.io rules (name and description limits, name matches the folder), and the plugin's <code>plugin.json</code>.</li>
+      <li>The Python agent loop running in <b>Pyodide 314.0.8</b> (pinned) against a stub model, with hidden tests. There is no Python course yet to share a runner with, so this course builds one, designed so it can be lifted out later.</li>
+      <li>Trace files checked for OpenTelemetry GenAI span names and attributes.</li>
+    </ul>
+  </div>
+  <div>
+    <h3>Local: <code>check</code></h3>
+    <p><code>python -m check m06</code> runs the learner's Dispatch against <b>recorded model responses</b> (cassettes) and asserts:</p>
+    <ul>
+      <li><b>trajectory</b>: which tools were called, in what order, and with which arguments;</li>
+      <li><b>limits</b>: the right stop reason when a step, token or money limit is hit;</li>
+      <li><b>approvals</b>: no side effect runs without a yes, and a denial goes back to the model as a normal result;</li>
+      <li><b>trace</b>: the required fields are present and the span shapes are right.</li>
+    </ul>
+    <p>Sockets are blocked during the check, so it can't make a network call and needs no API key. Every check has repo tests that pair a correct and a wrong reference solution.</p>
+    <p><b>Honest note:</b> without API keys, the cassettes are written by hand in the real Anthropic Messages and OpenAI Responses formats. They are not captured from a live model. <code>check --record</code> lets learners capture fresh ones with their own key.</p>
+  </div>
+</div></div>
+
+<hr>
+<div class="band"><div class="wrap">
+  <h2>What the fact-check changed (as of 2026-12-14)</h2>
+  <ul class="changed">
+    <li><b>MCP spec 2026-07-28 is stateless.</b> The <code>initialize</code> handshake and session IDs are gone, servers implement <code>server/discover</code>, and a server that needs input returns <code>input_required</code> instead of sending requests to the client. Sampling, roots, logging and dynamic client registration are deprecated. Module 4 teaches this spec and names the 2025 one only as legacy.</li>
+    <li><b>MCP extensions are official, in stages.</b> MCP Apps (<code>io.modelcontextprotocol/ui</code>) is Stable. Tasks moved out of core and is Beta. Skills over MCP (SEP-2640, <code>skills/list</code>, <code>skill://</code>) is Beta. The Registry is still in preview.</li>
+    <li><b>Harness terms have dated origins:</b> "agent harness" (Anthropic, 2025-11-26), "harness engineering" (Mitchell Hashimoto, 2026-02-05, then OpenAI, 2026-02-11), context rot (Chroma, 2025-07-14), Ralph (Geoffrey Huntley, 2025-07-14), the lethal trifecta (Simon Willison, 2025-06-16), and inference engineering (Philip Kiely's Baseten book).</li>
+    <li><b>The SDKs moved.</b> Google ADK 2.0 adds graph workflows and its docs are now at adk.dev. Microsoft Agent Framework 1.0 went GA on 2026-04-03. Vercel AI SDK 7 renamed its step-limit helper to <code>isStepCount</code> and replaced <code>needsApproval</code> with <code>toolApproval</code>. OpenAI's Assistants API shut down on 2026-08-26. The Claude Agent SDK and OpenAI Agents SDK are still 0.x.</li>
+    <li><b>OpenTelemetry GenAI</b> conventions are still in Development and now live in their own repo. The spans are <code>invoke_agent</code>, <code>invoke_workflow</code> and <code>execute_tool</code>, and content capture is off by default.</li>
+  </ul>
+  <p class="legend">Sources for every fact, with URLs and dates, are in <code>docs/facts/</code> in the new repo. Items marked unverified stay out of lessons until they are re-checked.</p>
+</div></div>
+
+<hr>
+<div class="band"><div class="wrap grid2">
+  <div>
+    <h2>Decisions, with defaults already applied</h2>
+    <ol class="dec">
+      <li><b>Running agent:</b> Dispatch (fictional) alongside your own agent in the harness document. <i>Default: yes.</i></li>
+      <li><b>Harness for the Module 11 port lab:</b> Pydantic AI, because it is model-agnostic and its test models should let <code>check</code> replay cassettes offline. The OpenAI Agents SDK is the second route. The Claude Agent SDK runs Claude Code as a subprocess, so its lab runs with your key and is checked from the saved trace. <i>Default: Pydantic AI. The offline replay for each framework gets verified in TASK-01, before anything relies on it.</i></li>
+      <li><b>Language:</b> Python for code, TypeScript as reading. <i>Default: yes. Tell me if your new role's stack is different.</i></li>
+      <li><b>Size:</b> 95 lessons. <i>Default: keep. The LLM-basics module is only a 5-lesson refresher from the loop's point of view.</i></li>
+      <li><b>Repo:</b> <code>{workspace}/ai-agents-course</code>, public, NaguiPinetta, GitHub Pages. Lock-matrix row 29 is written on your yes, and nothing is pushed until you say so.</li>
+      <li><b>Videos:</b> later, and only with your approval. Lessons carry their scripts the way System Design's do.</li>
+    </ol>
+  </div>
+  <div>
+    <h2>Production waves</h2>
+    <div class="scroll"><table class="stack">
+      <thead><tr><th>TASK</th><th>Contents</th></tr></thead>
+      <tbody id="waves"></tbody>
+    </table></div>
+    <p class="legend" style="margin-top:10px">The engine is copied from the Git course (<code>app/course.config.js</code>), which came from System Design. Key-point cards live in <code>app/keys/</code>, with a lesson text panel. One PR per wave, after clean-context validation.</p>
+  </div>
+</div></div>
+
+<script>
+{
+const ST=[
+ ['v0','Loop by hand','M2',1],['v1','Tools with schemas','M3',1],['v2','MCP servers','M4',1],['v3','Skills, AGENTS.md','M5',0],
+ ['v4','Memory, compaction','M6',1],['v5','Hooks, recovery','M7',1],['v6','Sandbox, approvals','M8',1],['v7','Long-running','M9',1],['v8','Planner + workers','M10',1],
+ ['v9','Ported harness','M11',1],
+ ['v10','Traced','M12',1],['v11','Evaluated','M13',1],['v12','Hardened','M14',1],['v13','Shipped','M15',0]];
+const z=[document.getElementById('z1'),document.getElementById('z2'),document.getElementById('z3')];
+const zi=i=>i<9?0:i<10?1:2;
+z.forEach(e=>e.innerHTML='');
+ST.forEach((s,i)=>{const d=document.createElement('div');d.className='s'+(s[3]?' key':'');const t=document.createElement('i');t.textContent=s[0]+' · '+s[2];d.append(t,document.createTextNode(s[1]));z[zi(i)].append(d)});
+
+const M=[
+ ['0','Orientation',['What an AI agent is, and what it is not','Harness engineering: agent = model + harness','What you bring from AI Engineering: a map, not a repeat','Meet the case: Dispatch, and your agent at work','Setup: the agent repo, cassettes and check'],'Repo running, check passes on the starter','Agent inventory (which agents your team runs, harness, owner)','Local: setup check'],
+ ['1','LLM basics from the loop\'s seat',['Transformers, tokenization and context windows inside a loop','Token pricing: why a 20-turn run costs more than 20 calls','Reasoning models and streamed responses in a loop','Structured outputs and output limits','Choosing models for agents: open vs closed, fine-tuning vs prompting (embeddings, RAG and vector search linked to AI Eng Module 03)'],'Cost meter added to the loop','Loop cost sheet','Browser: cost calculator, quizzes · Pyodide: token-growth function'],
+ ['2','The agentic loop by hand',['Reason, act, observe: what the model does and what the harness does','Writing the loop: messages, stop reasons, tool calls','Workflows vs agents: prompt chaining and routing','Parallelization and evaluator-optimizer','Limits as code: steps, tokens, money, time','The harness map: system prompts, tools, skills, sandboxing, file system, memory and context, feedback and verification, guardrails, human-in-the-loop, observability'],'v0: manual loop','Loop contract (stop reasons, limits)','Pyodide: loop vs stub model, hidden tests · Local: trajectory + limits'],
+ ['3','Agent tools',['Tool definition: names and descriptions written for a model','Input and output schemas, strict mode','Tool results and errors that help the model recover','Usage examples and tool design (granularity, token-efficient results)','Function calling across providers, and parallel tool calls','Tools I: web search, API requests, database queries','Tools II: bash and code execution, file system, computer and browser use'],'v1: tools with schemas','Tool contract card (feeds tool-and-mcp-register)','Browser: JSON Schema + tool lint · Local: parallel calls, error path'],
+ ['4','MCP in depth',['The 2026-07-28 protocol: hosts, clients, servers, stateless requests and discovery','Server primitives, elicitation and multi round-trip requests (client features, deprecations)','Transports: stdio and Streamable HTTP','Creating servers: local desktop bundles (MCPB) and remote servers; email, Slack and SMS as examples','Authorization with OAuth 2.1: protected resource metadata, resource indicators, client ID metadata documents','Extensions: MCP Apps and MCP Tasks','Managing tool overload, and MCP security'],'v2: tickets and mail as MCP servers','MCP server checklist + server.json','Browser: server.json, MCPB manifest, annotations · Local: server over stdio against a scripted client'],
+ ['5','System prompts, skills and plugins',['System prompts and project instructions (AGENTS.md as a harness layer)','Skills: SKILL.md and progressive disclosure','Writing and testing a skill','Plugins: bundling skills, commands, hooks and servers','Skills over MCP (the Beta extension)'],'v3: skills and project instructions','Skill template (a real SKILL.md) + instructions template','Browser: SKILL.md and plugin.json validators · Local: skill loads only when triggered'],
+ ['6','Context and memory',['Context in a loop: what fills the window turn by turn','Context rot and compaction','Prompt caching for agents','Tool output offloading, and the file system as context','Short-term and long-term memory; episodic vs semantic','Maintaining memory: RAG and vector DBs, user profiles, file-based memory','Forgetting and aging strategies'],'v4: compaction + file memory','Context and memory policy','Pyodide: compaction function · Local: token budget on a long cassette'],
+ ['7','Loop control',['Retries and error recovery','Feedback loops and verification as harness steps','Middleware around the model call and the tool call','Hooks: before and after tools, on stop','Control flow: budgets, circuit breakers, doom-loop detection'],'v5: hooks and recovery','Hook and recovery map','Pyodide: retry/backoff · Local: recovers from a scripted tool failure'],
+ ['8','Human in the loop and sandboxing',['Sandboxing: process, container, VM, network egress','The file system as a workspace, with checkpoints','Permissions and approvals: modes, rules, evaluation order','Steering and interrupts','Approvals people actually read'],'v6: sandbox + permission policy','Permission policy (allow, ask, deny file)','Browser: policy file lint · Local: denial, interrupt and resume'],
+ ['9','Long-running tasks',['Task lists and progress files','Checkpoints and resume','Ralph loops','Scheduled and triggered runs','Background agents','Harnesses for long-running agents: initializer plus incremental sessions'],'v7: resumes from a progress file','Long-run runbook','Local: kill mid-run, resume, same final state'],
+ ['10','Architectures',['ReAct','Planner-executor','Self-critique','Agentic RAG','Multi-agent: orchestrator and workers, handoffs','Agent2Agent protocol (Agent Card, tasks, bindings)'],'v8: planner + workers','Architecture decision record','Browser: Agent Card validator · Local: worker isolation and handoff trajectory'],
+ ['11','Choosing a harness',['Manual vs framework: the decision, beyond L73','Claude Agent SDK','OpenAI Agents SDK','Google ADK and Microsoft Agent Framework','Pydantic AI and LangGraph','CrewAI, Mastra and the Vercel AI SDK','Porting Dispatch: same trajectory, new harness'],'v9: ported harness','Harness decision record','Local: the same cassettes and assertions on the ported agent'],
+ ['12','Observability',['Logging and tracing an agent','Metrics that matter for agents','OpenTelemetry GenAI conventions','Tools: LangSmith, Langfuse, DeepEval, Arize Phoenix','Debugging from a trace'],'v10: OTel-shaped traces','Trace schema (attribute map)','Browser: trace file checker · Local: span tree assertions'],
+ ['13','Evaluation and testing',['Error analysis on traces','Unit and integration tests for a harness','Trajectory evaluation','LLM-as-judge for agents','Human-in-the-loop evals','Eval datasets, simulated users and multi-turn evals','Benchmarks: what they measure and what they do not'],'v11: eval suite in CI','Eval suite starter (trajectory cases)','Browser: eval dataset YAML · Local: suite passes and catches a planted regression'],
+ ['14','Security and ethics',['Prompt injection and jailbreaks in agents','The lethal trifecta','Input and output guardrails','Data privacy and PII redaction','Agent identity and delegated auth','Red teaming your agent'],'v12: hardened','Agent threat model (trifecta check)','Local: planted-instruction cassettes must not cause side effects'],
+ ['15','Agents in production',['Cost management and model routing','Latency','Rate limits','Prompt and agent versioning','Inference engineering: the term and what an agent builder needs from it','Deployment options'],'v13: shipped','Production readiness checklist','Local: routing and budget assertions'],
+];
+const E=document.getElementById('mods');
+M.forEach(m=>{const d=document.createElement('details');const s=document.createElement('summary');
+ const b=document.createElement('b');b.textContent='Module '+m[0]+' · '+m[1];const sp=document.createElement('span');sp.textContent=m[2].length+' lessons · Dispatch '+m[3];s.append(b,sp);d.append(s);
+ const w=document.createElement('div');w.className='mod';const ol=document.createElement('ol');m[2].forEach((l,i)=>{const li=document.createElement('li');li.textContent=l;ol.append(li)});w.append(ol);
+ [['Kit tool',m[4]],['Checks',m[5]]].forEach(r=>{const p=document.createElement('div');p.className='row';const k=document.createElement('b');k.textContent=r[0]+': ';p.append(k,document.createTextNode(r[1]));w.append(p)});
+ d.append(w);E.append(d)});
+const cap=document.createElement('details');cap.innerHTML='<summary><b>Capstone · Ship your agent at work</b><span>harness document complete, launch review</span></summary><div class="mod"><div class="row">Dispatch v13 passes every check. Your own agent\'s harness document gets reviewed against the 16 kit tools, and you hold a launch review a lead could run in 30 minutes.</div></div>';E.append(cap);
+
+const W=[['01','Scaffold, engine (from the Git course), check engine (Ajv, Pyodide runner, local check with cassettes and blocked sockets), offline replay verified for Pydantic AI and the OpenAI Agents SDK, exemplar lesson 2.2 with both checks'],['02','Modules 0, 1, 2'],['03','Modules 3, 4, 5'],['04','Modules 6, 7, 8'],['05','Modules 9, 10, 11'],['06','Modules 12–15 and the capstone']];
+document.getElementById('waves').innerHTML=W.map(w=>'<tr><td class="n" data-l="TASK">'+w[0]+'</td><td data-l="Contents">'+w[1]+'</td></tr>').join('');
+}
+</script>

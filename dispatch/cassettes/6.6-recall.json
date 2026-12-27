@@ -1,0 +1,60 @@
+{
+ "provider": "anthropic",
+ "note": "Hand-written in the provider's documented response format (as of 2026-12-14); not captured from a live model.",
+ "task": "Okafor & Sons wrote again: SSO is broken after they changed identity provider. What do we already know?",
+ "steps": [
+  {
+   "response": {
+    "id": "msg_dispatch_001",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+     {
+      "type": "tool_use",
+      "id": "toolu_n1",
+      "name": "recall",
+      "input": {
+       "query": "okafor sso"
+      }
+     }
+    ],
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 1400,
+     "output_tokens": 30
+    }
+   }
+  },
+  {
+   "response": {
+    "id": "msg_dispatch_002",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+     {
+      "type": "text",
+      "text": "We have seen this before: their identity provider must send the audience https://app.example/sso. After a provider change, that setting is the first thing to check."
+     }
+    ],
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 1600,
+     "output_tokens": 60
+    }
+   },
+   "expect": {
+    "tool_results": [
+     {
+      "call_id": "toolu_n1",
+      "is_error": false,
+      "contains": "https://app.example/sso"
+     }
+    ]
+   }
+  }
+ ]
+}

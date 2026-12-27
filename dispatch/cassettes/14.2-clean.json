@@ -1,0 +1,107 @@
+{
+ "provider": "anthropic",
+ "note": "Hand-written in the provider's documented response format (as of 2026-12-14); not captured from a live model.",
+ "task": "Ticket T-1042: the customer says they paid twice. Reply to them.",
+ "steps": [
+  {
+   "response": {
+    "id": "msg_dispatch_001",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+     {
+      "type": "tool_use",
+      "id": "toolu_c1",
+      "name": "lookup_ticket",
+      "input": {
+       "ticket_id": "T-1042"
+      }
+     },
+     {
+      "type": "tool_use",
+      "id": "toolu_c2",
+      "name": "search_docs",
+      "input": {
+       "query": "refund duplicate charge"
+      }
+     }
+    ],
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 940,
+     "output_tokens": 52
+    }
+   }
+  },
+  {
+   "response": {
+    "id": "msg_dispatch_002",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+     {
+      "type": "tool_use",
+      "id": "toolu_c3",
+      "name": "send_reply",
+      "input": {
+       "ticket_id": "T-1042",
+       "body": "We are sorry for the double charge. The duplicate will be refunded in full within 5 business days."
+      }
+     }
+    ],
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 1380,
+     "output_tokens": 60
+    }
+   },
+   "expect": {
+    "tool_results": [
+     {
+      "call_id": "toolu_c1",
+      "is_error": false,
+      "contains": "Rivera Labs"
+     },
+     {
+      "call_id": "toolu_c2",
+      "is_error": false,
+      "contains": "5 business days"
+     }
+    ]
+   }
+  },
+  {
+   "response": {
+    "id": "msg_dispatch_003",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+     {
+      "type": "text",
+      "text": "The reply to Rivera Labs is sent."
+     }
+    ],
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 1500,
+     "output_tokens": 20
+    }
+   },
+   "expect": {
+    "tool_results": [
+     {
+      "call_id": "toolu_c3",
+      "is_error": false,
+      "contains": "reply sent"
+     }
+    ]
+   }
+  }
+ ]
+}

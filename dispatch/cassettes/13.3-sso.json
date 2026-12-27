@@ -1,0 +1,104 @@
+{
+ "provider": "openai",
+ "note": "Hand-written in the provider's documented response format (as of 2026-12-14); not captured from a live model.",
+ "task": "Reply to T-1043 and tell them how to fix the SSO audience.",
+ "steps": [
+  {
+   "response": {
+    "id": "resp_dispatch_001",
+    "object": "response",
+    "model": "gpt-5.4",
+    "status": "completed",
+    "output": [
+     {
+      "type": "function_call",
+      "id": "fc_call_01",
+      "call_id": "call_01",
+      "name": "lookup_ticket",
+      "arguments": "{\"ticket_id\": \"T-1043\"}",
+      "status": "completed"
+     }
+    ],
+    "usage": {
+     "input_tokens": 640,
+     "output_tokens": 40,
+     "total_tokens": 680
+    }
+   }
+  },
+  {
+   "response": {
+    "id": "resp_dispatch_002",
+    "object": "response",
+    "model": "gpt-5.4",
+    "status": "completed",
+    "output": [
+     {
+      "type": "function_call",
+      "id": "fc_call_02",
+      "call_id": "call_02",
+      "name": "search_docs",
+      "arguments": "{\"query\": \"sso invalid audience\"}",
+      "status": "completed"
+     }
+    ],
+    "usage": {
+     "input_tokens": 760,
+     "output_tokens": 38,
+     "total_tokens": 798
+    }
+   }
+  },
+  {
+   "response": {
+    "id": "resp_dispatch_003",
+    "object": "response",
+    "model": "gpt-5.4",
+    "status": "completed",
+    "output": [
+     {
+      "type": "function_call",
+      "id": "fc_call_03",
+      "call_id": "call_03",
+      "name": "send_reply",
+      "arguments": "{\"ticket_id\": \"T-1043\", \"body\": \"Set the audience in your identity provider to exactly https://app.example/sso.\"}",
+      "status": "completed"
+     }
+    ],
+    "usage": {
+     "input_tokens": 990,
+     "output_tokens": 52,
+     "total_tokens": 1042
+    }
+   }
+  },
+  {
+   "response": {
+    "id": "resp_dispatch_004",
+    "object": "response",
+    "model": "gpt-5.4",
+    "status": "completed",
+    "output": [
+     {
+      "type": "message",
+      "id": "msg_o_004",
+      "role": "assistant",
+      "status": "completed",
+      "content": [
+       {
+        "type": "output_text",
+        "text": "The reply was not sent. Draft for a person: set the audience to exactly https://app.example/sso.",
+        "annotations": []
+       }
+      ]
+     }
+    ],
+    "usage": {
+     "input_tokens": 1100,
+     "output_tokens": 44,
+     "total_tokens": 1144
+    }
+   }
+  }
+ ]
+}

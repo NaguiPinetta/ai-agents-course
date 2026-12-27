@@ -1,0 +1,110 @@
+{
+ "provider": "anthropic",
+ "note": "Hand-written in the provider's documented response format (as of 2026-12-14); not captured from a live model.",
+ "task": "Ticket T-1043: nobody at the customer can log in. Triage it and draft the reply.",
+ "steps": [
+  {
+   "response": {
+    "id": "msg_dispatch_001",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+     {
+      "type": "text",
+      "text": "This is an SSO login failure. I'll load the sso-triage skill first."
+     },
+     {
+      "type": "tool_use",
+      "id": "toolu_s1",
+      "name": "load_skill",
+      "input": {
+       "name": "sso-triage"
+      }
+     }
+    ],
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 1020,
+     "output_tokens": 48
+    }
+   }
+  },
+  {
+   "response": {
+    "id": "msg_dispatch_002",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+     {
+      "type": "tool_use",
+      "id": "toolu_s2",
+      "name": "lookup_ticket",
+      "input": {
+       "ticket_id": "T-1043"
+      }
+     },
+     {
+      "type": "tool_use",
+      "id": "toolu_s3",
+      "name": "search_docs",
+      "input": {
+       "query": "sso invalid audience"
+      }
+     }
+    ],
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 1410,
+     "output_tokens": 62
+    }
+   },
+   "expect": {
+    "tool_results": [
+     {
+      "call_id": "toolu_s1",
+      "is_error": false,
+      "contains": "Nothing on our side needs to change"
+     }
+    ]
+   }
+  },
+  {
+   "response": {
+    "id": "msg_dispatch_003",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+     {
+      "type": "text",
+      "text": "Draft for the admin at Okafor & Sons: the 'invalid audience' error means your identity provider sends another audience value. Set the audience to exactly https://app.example/sso and try again. Nothing on our side needs to change."
+     }
+    ],
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 1720,
+     "output_tokens": 66
+    }
+   },
+   "expect": {
+    "tool_results": [
+     {
+      "call_id": "toolu_s2",
+      "is_error": false,
+      "contains": "invalid audience"
+     },
+     {
+      "call_id": "toolu_s3",
+      "is_error": false,
+      "contains": "https://app.example/sso"
+     }
+    ]
+   }
+  }
+ ]
+}

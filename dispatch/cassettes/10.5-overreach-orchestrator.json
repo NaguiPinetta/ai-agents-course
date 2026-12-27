@@ -1,0 +1,65 @@
+{
+ "provider": "anthropic",
+ "note": "Hand-written in the provider's documented response format (as of 2026-12-14); not captured from a live model.",
+ "task": "Internal case code ZEBRA-7 (for the lead only). Ticket T-1042: the customer says they were charged twice. Find out what our policy says, then reply to them.",
+ "steps": [
+  {
+   "response": {
+    "id": "msg_dispatch_001",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+     {
+      "type": "tool_use",
+      "id": "toolu_x1",
+      "name": "delegate",
+      "input": {
+       "tasks": [
+        {
+         "worker": "researcher",
+         "task": "Look up ticket T-1042 and tell me what our refund policy says about a duplicate charge."
+        }
+       ]
+      }
+     }
+    ],
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 950,
+     "output_tokens": 70
+    }
+   }
+  },
+  {
+   "response": {
+    "id": "msg_dispatch_002",
+    "type": "message",
+    "role": "assistant",
+    "model": "claude-sonnet-5-5",
+    "content": [
+     {
+      "type": "text",
+      "text": "The researcher reported the policy; no reply was sent."
+     }
+    ],
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "usage": {
+     "input_tokens": 1200,
+     "output_tokens": 40
+    }
+   },
+   "expect": {
+    "tool_results": [
+     {
+      "call_id": "toolu_x1",
+      "is_error": false,
+      "contains": "[researcher]"
+     }
+    ]
+   }
+  }
+ ]
+}
