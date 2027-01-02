@@ -4,7 +4,7 @@
 import Ajv2020 from 'ajv/dist/2020.js';
 import Ajv7 from 'ajv';
 import { parse as parseYaml } from 'yaml';
-import serverSchema from './schemas/server.schema.json' with { type: 'json' };
+import serverSchema from './schemas/mcp-server.schema.json' with { type: 'json' };
 import mcpbSchema from './schemas/mcpb-manifest-v0.3.schema.json' with { type: 'json' };
 
 const result = (messages) => ({ ok: !messages.some((m) => m.level === 'error'), messages });
